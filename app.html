@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Support — AI Practice Platform | Sazal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --abyss-black:#020617;
+    --abyss-deep:#051329;
+    --abyss-mid:#0a2240;
+    --cyan:#06b6d4;
+    --cyan-glow:#22d3ee;
+    --gold:#ffd700;
+    --gold-soft:#fbbf24;
+    --text-soft:#bcd4e6;
+    --text-faint:#6f87a0;
+    --glass:rgba(8,30,55,0.45);
+    --glass-border:rgba(34,211,238,0.18);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:radial-gradient(ellipse at 50% 0%, var(--abyss-deep) 0%, var(--abyss-black) 70%);
+    color:var(--text-soft);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    min-height:100vh;
+    padding-bottom:4rem;
+  }
+  ::selection{background:var(--cyan);color:var(--abyss-black);}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  :focus-visible{outline:2px solid var(--cyan-glow);outline-offset:3px;}
+  h1,h2,h3{font-family:'Syne',sans-serif;}
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 1.6rem;}
+
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.3rem 2rem;
+  }
+  .nav .logo{font-family:'Orbitron',sans-serif;font-size:0.95rem;letter-spacing:0.18em;color:var(--cyan-glow);display:flex;align-items:center;gap:0.6rem;}
+  .back-link{font-size:0.78rem;letter-spacing:0.06em;color:var(--text-faint);display:flex;align-items:center;gap:0.5rem;transition:color .4s var(--ease);}
+  .back-link:hover{color:var(--cyan-glow);}
+
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:20px;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+  }
+
+  .hero{text-align:center;padding:3.2rem 0 2.4rem;}
+  .eyebrow{
+    font-family:'Orbitron',sans-serif;font-size:0.68rem;letter-spacing:0.4em;
+    text-transform:uppercase;color:var(--gold-soft);margin-bottom:1rem;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem,4.6vw,3rem);
+    color:#eafcff;
+    margin-bottom:0.9rem;
+  }
+  .hero p{
+    max-width:560px;margin:0 auto;color:var(--text-soft);font-size:1rem;line-height:1.7;
+  }
+
+  .tabs{
+    display:flex;gap:0.7rem;justify-content:center;flex-wrap:wrap;
+    margin:2.2rem 0;
+  }
+  .tab-btn{
+    padding:0.75rem 1.5rem;
+    font-size:0.82rem;letter-spacing:0.05em;
+    border-radius:100px;
+    color:var(--text-faint);
+    border:1px solid var(--glass-border);
+    background:rgba(255,255,255,0.02);
+    transition:all .4s var(--ease);
+  }
+  .tab-btn i{margin-right:0.5rem;}
+  .tab-btn.active, .tab-btn:hover{
+    color:var(--abyss-black);
+    background:linear-gradient(120deg,var(--cyan-glow),var(--cyan));
+    border-color:transparent;
+  }
+
+  .panel{display:none;padding:2rem;animation:fadeIn .6s var(--ease);}
+  .panel.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+  .panel h2{font-size:1.4rem;color:#eafcff;margin-bottom:0.4rem;}
+  .panel .sub{font-size:0.85rem;color:var(--text-faint);margin-bottom:1.8rem;}
+
+  /* Speaking */
+  .topic-card{
+    padding:1.8rem;border-radius:16px;
+    background:rgba(6,182,212,0.06);
+    border:1px solid var(--glass-border);
+    margin-bottom:1.6rem;
+    min-height:90px;
+    display:flex;align-items:center;
+    font-size:1.05rem;color:#eafcff;
+    line-height:1.6;
+  }
+  .timer-row{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;}
+  .timer-display{
+    font-family:'Orbitron',sans-serif;
+    font-size:2.2rem;color:var(--cyan-glow);
+    min-width:120px;
+  }
+  .btn{
+    padding:0.85rem 1.7rem;
+    border-radius:100px;
+    font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;
+    background:linear-gradient(120deg,var(--cyan-glow),var(--cyan));
+    color:var(--abyss-black);
+    font-weight:600;
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(34,211,238,0.3);}
+  .btn.secondary{
+    background:rgba(255,255,255,0.04);
+    color:var(--text-soft);
+    border:1px solid var(--glass-border);
+  }
+  .btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
+
+  /* Writing */
+  textarea{
+    width:100%;min-height:220px;
+    padding:1.2rem;border-radius:14px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--glass-border);
+    color:#eafcff;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;
+    line-height:1.6;resize:vertical;
+    margin-top:1.2rem;
+  }
+  textarea:focus{outline:none;border-color:var(--cyan-glow);}
+  .word-count{
+    margin-top:0.7rem;font-size:0.8rem;color:var(--text-faint);
+    display:flex;justify-content:space-between;
+  }
+  .word-count span{color:var(--cyan-glow);font-family:'Orbitron',sans-serif;}
+
+  /* Quiz */
+  .q-block{margin-bottom:1.6rem;}
+  .q-text{font-size:1rem;color:#eafcff;margin-bottom:0.9rem;}
+  .options{display:grid;gap:0.7rem;}
+  .opt{
+    padding:0.85rem 1.1rem;border-radius:12px;
+    border:1px solid var(--glass-border);
+    background:rgba(255,255,255,0.02);
+    font-size:0.9rem;cursor:pointer;
+    transition:all .3s var(--ease);
+    text-align:left;
+  }
+  .opt:hover{border-color:var(--cyan-glow);}
+  .opt.correct{background:rgba(34,211,238,0.18);border-color:var(--cyan-glow);color:#eafcff;}
+  .opt.wrong{background:rgba(255,90,90,0.12);border-color:rgba(255,90,90,0.5);}
+  .opt:disabled{cursor:default;}
+
+  .score-box{
+    text-align:center;padding:2.4rem;
+    display:none;
+  }
+  .score-box.show{display:block;}
+  .score-box .big{font-family:'Orbitron',sans-serif;font-size:2.6rem;color:var(--gold-soft);margin-bottom:0.6rem;}
+
+  .row-buttons{display:flex;gap:0.9rem;flex-wrap:wrap;margin-top:1.6rem;}
+
+  footer{
+    text-align:center;padding:3rem 1.6rem 1rem;
+    font-size:0.72rem;letter-spacing:0.1em;color:var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo"><i class="fa-solid fa-water"></i>IELTS SUPPORT</div>
+  <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">AI Application Platform</div>
+    <h1>IELTS Practice Studio</h1>
+    <p>An interactive practice tool built for the IELTS Support EdTech Platform — sharpen your Speaking, Writing, and Vocabulary skills with instant, automated feedback.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="speaking"><i class="fa-solid fa-microphone"></i>Speaking</button>
+    <button class="tab-btn" data-tab="writing"><i class="fa-solid fa-pen-nib"></i>Writing</button>
+    <button class="tab-btn" data-tab="quiz"><i class="fa-solid fa-list-check"></i>Vocabulary Quiz</button>
+  </div>
+
+  <!-- SPEAKING PANEL -->
+  <div class="panel glass active" id="speaking">
+    <h2>Speaking Practice</h2>
+    <p class="sub">Get a random IELTS Speaking topic, prepare for 1 minute, then speak for 2 minutes — just like the real exam.</p>
+
+    <div class="topic-card" id="speakingTopic">Click "New Topic" to begin.</div>
+
+    <div class="timer-row">
+      <div class="timer-display" id="speakTimer">00:00</div>
+      <button class="btn" id="newTopicBtn">New Topic</button>
+      <button class="btn secondary" id="startPrepBtn" disabled>Start 1-Min Prep</button>
+      <button class="btn secondary" id="startSpeakBtn" disabled>Start 2-Min Speaking</button>
+    </div>
+  </div>
+
+  <!-- WRITING PANEL -->
+  <div class="panel glass" id="writing">
+    <h2>Writing Practice</h2>
+    <p class="sub">Random Task 1 / Task 2 prompt with a live word counter and recommended minimum.</p>
+
+    <div class="topic-card" id="writingTopic">Click "New Prompt" to begin.</div>
+    <button class="btn" id="newPromptBtn">New Prompt</button>
+
+    <textarea id="writingArea" placeholder="Start writing your response here..."></textarea>
+    <div class="word-count">
+      <span id="wcStatus">Minimum recommended: —</span>
+      <span><span id="wordCount">0</span> words</span>
+    </div>
+  </div>
+
+  <!-- QUIZ PANEL -->
+  <div class="panel glass" id="quiz">
+    <h2>Vocabulary &amp; Band Score Quiz</h2>
+    <p class="sub">Answer 5 quick questions to test your IELTS vocabulary and get an estimated band indicator.</p>
+
+    <div id="quizContainer"></div>
+
+    <div class="score-box" id="scoreBox">
+      <div class="big" id="scoreText">0 / 5</div>
+      <div id="bandText" style="color:var(--text-soft);margin-bottom:1.2rem;"></div>
+      <button class="btn" id="retakeBtn">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 IELTS SUPPORT · An EdTech Venture by MD Rashedul Islam Sazal</footer>
+
+<script>
+/* ================= TAB SWITCHING ================= */
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabBtns.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================= SPEAKING ================= */
+const speakingTopics = [
+  "Describe a person who has influenced you the most in your life.",
+  "Describe a memorable journey you have taken.",
+  "Talk about a skill you would like to learn and why.",
+  "Describe a piece of technology that has changed your daily life.",
+  "Talk about a book or movie that left a strong impression on you.",
+  "Describe a goal you are currently working towards.",
+  "Talk about a city you would love to visit and why.",
+  "Describe a challenge you overcame and what you learned from it.",
+  "Talk about your favorite way to relax after a busy day.",
+  "Describe an important decision you made recently."
+];
+
+let speakInterval = null;
+const speakingTopicEl = document.getElementById('speakingTopic');
+const speakTimerEl = document.getElementById('speakTimer');
+const newTopicBtn = document.getElementById('newTopicBtn');
+const startPrepBtn = document.getElementById('startPrepBtn');
+const startSpeakBtn = document.getElementById('startSpeakBtn');
+
+function formatTime(sec){
+  const m = Math.floor(sec/60).toString().padStart(2,'0');
+  const s = (sec%60).toString().padStart(2,'0');
+  return `${m}:${s}`;
+}
+
+newTopicBtn.addEventListener('click', ()=>{
+  const topic = speakingTopics[Math.floor(Math.random()*speakingTopics.length)];
+  speakingTopicEl.textContent = topic;
+  startPrepBtn.disabled = false;
+  startSpeakBtn.disabled = true;
+  speakTimerEl.textContent = '00:00';
+  if(speakInterval) clearInterval(speakInterval);
+});
+
+function runTimer(seconds, onDone){
+  if(speakInterval) clearInterval(speakInterval);
+  let remaining = seconds;
+  speakTimerEl.textContent = formatTime(remaining);
+  speakInterval = setInterval(()=>{
+    remaining--;
+    speakTimerEl.textContent = formatTime(remaining);
+    if(remaining <= 0){
+      clearInterval(speakInterval);
+      onDone();
+    }
+  }, 1000);
+}
+
+startPrepBtn.addEventListener('click', ()=>{
+  startPrepBtn.disabled = true;
+  runTimer(60, ()=>{ startSpeakBtn.disabled = false; });
+});
+
+startSpeakBtn.addEventListener('click', ()=>{
+  startSpeakBtn.disabled = true;
+  runTimer(120, ()=>{ newTopicBtn.focus(); });
+});
+
+/* ================= WRITING ================= */
+const writingPrompts = [
+  {type:'Task 1', text:'The chart below shows the percentage of households in five countries with access to the internet between 2000 and 2020. Summarize the information by selecting and reporting the main features.', min:150},
+  {type:'Task 2', text:'Some people believe that technology has made our lives more complicated, while others believe it has simplified daily life. Discuss both views and give your own opinion.', min:250},
+  {type:'Task 2', text:'In many countries, the number of people choosing to live alone is increasing. What are the reasons for this, and what effects does it have on society?', min:250},
+  {type:'Task 1', text:'The diagram below illustrates the process of recycling plastic bottles. Summarize the information by describing the main stages of the process.', min:150},
+  {type:'Task 2', text:'Some people think that university students should pay all the costs of their studies, while others believe education should be free. Discuss both sides and give your opinion.', min:250}
+];
+
+const writingTopicEl = document.getElementById('writingTopic');
+const newPromptBtn = document.getElementById('newPromptBtn');
+const writingArea = document.getElementById('writingArea');
+const wordCountEl = document.getElementById('wordCount');
+const wcStatusEl = document.getElementById('wcStatus');
+let currentMin = 150;
+
+newPromptBtn.addEventListener('click', ()=>{
+  const p = writingPrompts[Math.floor(Math.random()*writingPrompts.length)];
+  writingTopicEl.textContent = `${p.type}: ${p.text}`;
+  currentMin = p.min;
+  wcStatusEl.textContent = `Minimum recommended: ${p.min} words`;
+  writingArea.value = '';
+  wordCountEl.textContent = '0';
+});
+
+writingArea.addEventListener('input', ()=>{
+  const text = writingArea.value.trim();
+  const count = text.length ? text.split(/\s+/).length : 0;
+  wordCountEl.textContent = count;
+  wordCountEl.style.color = count >= currentMin ? 'var(--cyan-glow)' : '';
+});
+
+/* ================= QUIZ ================= */
+const quizData = [
+  {q:"Which word best means 'to make something better'?", options:["Deteriorate","Enhance","Diminish","Neglect"], correct:1},
+  {q:"Choose the synonym for 'abundant'.", options:["Scarce","Plentiful","Limited","Fragile"], correct:1},
+  {q:"What does 'consequently' mean in academic writing?", options:["However","Similarly","As a result","For example"], correct:2},
+  {q:"Select the word closest in meaning to 'crucial'.", options:["Optional","Trivial","Essential","Casual"], correct:2},
+  {q:"Which word means 'a noticeable change or development'?", options:["Stagnation","Shift","Repetition","Decline"], correct:1}
+];
+
+const quizContainer = document.getElementById('quizContainer');
+const scoreBox = document.getElementById('scoreBox');
+const scoreText = document.getElementById('scoreText');
+const bandText = document.getElementById('bandText');
+const retakeBtn = document.getElementById('retakeBtn');
+let userScore = 0;
+let answered = 0;
+
+function buildQuiz(){
+  quizContainer.innerHTML = '';
+  scoreBox.classList.remove('show');
+  userScore = 0;
+  answered = 0;
+
+  quizData.forEach((item, qi)=>{
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.innerHTML = `
+      <div class="q-text">${qi+1}. ${item.q}</div>
+      <div class="options">
+        ${item.options.map((opt,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${opt}</button>`).join('')}
+      </div>
+    `;
+    quizContainer.appendChild(block);
+  });
+
+  quizContainer.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click', handleAnswer);
+  });
+}
+
+function handleAnswer(e){
+  const btn = e.currentTarget;
+  const qi = parseInt(btn.dataset.q);
+  const oi = parseInt(btn.dataset.o);
+  const block = btn.closest('.q-block');
+  const allOpts = block.querySelectorAll('.opt');
+
+  allOpts.forEach(o=>o.disabled = true);
+
+  if(oi === quizData[qi].correct){
+    btn.classList.add('correct');
+    userScore++;
+  } else {
+    btn.classList.add('wrong');
+    allOpts[quizData[qi].correct].classList.add('correct');
+  }
+
+  answered++;
+  if(answered === quizData.length){
+    setTimeout(showScore, 500);
+  }
+}
+
+function showScore(){
+  scoreBox.classList.add('show');
+  scoreText.textContent = `${userScore} / ${quizData.length}`;
+  let band;
+  if(userScore === 5) band = "Excellent! Estimated Band 8-9 vocabulary range.";
+  else if(userScore >= 3) band = "Good work! Estimated Band 6-7 vocabulary range.";
+  else band = "Keep practicing! Estimated Band 4-5 vocabulary range.";
+  bandText.textContent = band;
+}
+
+retakeBtn.addEventListener('click', buildQuiz);
+buildQuiz();
+</script>
+</body>
+</html>
